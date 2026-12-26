@@ -1,17 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elencube Games</title>
+<meta name="description" content="Elencube Games: 와일드스도쿠를 만드는 게임 스튜디오. The studio behind Wild Sudoku.">
+<meta property="og:title" content="Elencube Games">
+<meta property="og:description" content="와일드스도쿠 · Wild Sudoku">
+<meta property="og:image" content="https://elencubegames.com/img/share.jpg">
+<link rel="icon" href="img/icon.png">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box;font:18px/1.7 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;color:#2b211a;background:#fffaf0;word-break:keep-all}
-h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.2;margin:0 0 .4em} p{margin:.3em 0} a{color:#9a4f00}
+*{box-sizing:border-box} html[lang=ko] [lang=en],html[lang=en] [lang=ko]{display:none}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:18px/1.6 system-ui,"Noto Sans KR","Malgun Gothic",sans-serif;color:#2b1a10;background:#5a3218;word-break:keep-all}
+main{flex:1;position:relative;overflow:hidden;background:linear-gradient(#2f8fd0,#7cc8ea 55%,#d5f0f7 78%);display:flex;flex-direction:column}
+main::before,main::after{content:"";position:absolute;border-radius:50%;left:-15%;right:-15%}
+main::before{height:300px;bottom:-110px;background:#7cc95c} main::after{height:200px;bottom:-120px;background:#4f9f3e}
+.cloud{position:absolute;width:260px;height:70px;border-radius:70px;background:#fff;opacity:.85;animation:drift 46s ease-in-out infinite alternate}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:#fff} .cloud::before{width:110px;height:110px;left:46px;top:-52px} .cloud::after{width:80px;height:80px;left:134px;top:-34px}
+@keyframes drift{to{translate:90px 0}}
+.cast{position:relative;aspect-ratio:1024/880;width:100%}
+.cast i{position:absolute;height:5%;border-radius:50%;background:#1f4a1a55}
+.p{position:absolute;translate:calc(var(--x,0)*var(--d)*1px) 0;transition:translate .25s ease-out} .p img{width:100%;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out var(--t) infinite alternate}
+.board img{animation:none;rotate:-3deg;filter:drop-shadow(0 10px 10px #2a180955)}
+@keyframes breathe{from{transform:scale(1.006,.99)}to{transform:scale(.995,1.014)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.w{position:relative;z-index:1;width:min(1160px,100% - 36px);margin-inline:auto}
+img{height:auto} nav{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.studio{color:#fff;font-weight:800;font-size:1.35rem;margin:0;text-shadow:0 2px 4px #0b3d6180}
+button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.hero{flex:1;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:0 28px;padding-bottom:26px}
+.logo{display:block;width:min(100%,480px);height:auto;filter:drop-shadow(0 10px 14px #0b3d6155)}
+.hero p{font-size:1.25rem;font-weight:700;margin:.4em 0 1.1em;max-width:20em}
+.go{display:inline-block;padding:14px 30px;border-radius:18px;background:linear-gradient(#ffc75a,#ff9a24);border:3px solid #6b3a12;border-bottom-width:8px;font-weight:800;font-size:1.15rem;color:inherit;text-decoration:none;transition:translate .15s}
+.go:hover{translate:0 -3px} .go:active{translate:0 3px} :focus-visible{outline:4px solid #fff;outline-offset:3px}
+footer{color:#fff;padding-block:18px} footer .w{display:flex;flex-wrap:wrap;gap:4px 28px} footer a{color:#fff;padding-block:8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;align-content:center}.logo{margin:auto;width:min(74vw,340px)}.hero p{margin-inline:auto;font-size:1.1rem}.cast{margin-top:18px}}
 </style>
 </head>
 <body>
-<h1>Elencube Games</h1>
-<p><a href="https://wildsudoku.elencubegames.com/">Wild Sudoku · 와일드스도쿠</a></p>
-<p><a href="mailto:Elencubegames@gmail.com">Elencubegames@gmail.com</a></p>
+<main><span class="cloud" style="left:6%;top:120px"></span><span class="cloud" style="right:4%;top:90px;scale:.7;animation-delay:-20s"></span>
+<div class="w"><nav><h1 class="studio">Elencube Games</h1><button id="lang" type="button">English</button></nav></div>
+<div class="w hero"><div>
+<span lang="ko"><img class="logo" src="img/logo_ko.webp" width="720" height="405" alt="와일드스도쿠"></span><span lang="en"><img class="logo" src="img/logo_en.webp" width="720" height="405" alt="Wild Sudoku"></span>
+<p><span lang="ko">첫 번째 게임, 동물 카드를 모으는 스도쿠를 만들고 있어요.</span><span lang="en">Our first game is a sudoku where you collect animal cards.</span></p>
+<a class="go" href="https://wildsudoku.elencubegames.com/"><span lang="ko">게임 보러 가기</span><span lang="en">See the game</span></a>
+</div><div class="cast" aria-hidden="true"><i style="left:5.5%;top:62.6%;width:32.4%"></i><div class="p" style="left:3.3%;top:20.7%;width:36.8%;--d:0.3;--t:0.0s"><img src="img/cast_giant_panda.webp" width="433" height="448" alt=""></div><i style="left:61.9%;top:60.7%;width:31.3%"></i><div class="p" style="left:59.8%;top:13.0%;width:35.6%;--d:0.2;--t:-1.3s"><img src="img/cast_golden_lion.webp" width="419" height="506" alt=""></div><i style="left:32.9%;top:54.7%;width:26.8%"></i><div class="p" style="left:31.1%;top:0.0%;width:30.5%;--d:0.1;--t:-2.6s"><img src="img/cast_baekdu_tiger.webp" width="359" height="575" alt=""></div><i style="left:4.2%;top:81.6%;width:27.3%"></i><div class="p" style="left:2.3%;top:40.9%;width:31.0%;--d:0.6;--t:-3.9s"><img src="img/cast_red_fox.webp" width="365" height="437" alt=""></div><i style="left:71.8%;top:79.1%;width:28.1%"></i><div class="p" style="left:69.9%;top:41.9%;width:32.0%;--d:0.6;--t:-5.2s"><img src="img/cast_koala.webp" width="376" height="402" alt=""></div><div class="p board" style="left:23.0%;top:40.0%;width:51.8%;--d:0.8;--t:-6.5s"><img src="img/cast_board.webp" width="600" height="600" alt=""></div><i style="left:3.2%;top:94.4%;width:18.9%"></i><div class="p" style="left:2.0%;top:67.4%;width:21.4%;--d:1;--t:-7.8s"><img src="img/cast_hedgehog.webp" width="252" height="301" alt=""></div><i style="left:76.3%;top:95.3%;width:18.8%"></i><div class="p" style="left:75.0%;top:64.0%;width:21.3%;--d:1;--t:-9.1s"><img src="img/cast_rabbit.webp" width="251" height="345" alt=""></div></div></div>
+</main>
+<footer><div class="w"><a href="mailto:Elencubegames@gmail.com">Elencubegames@gmail.com</a><a href="https://wildsudoku.elencubegames.com/privacy/"><span lang="ko">와일드스도쿠 개인정보처리방침</span><span lang="en">Wild Sudoku privacy policy</span></a></div></footer>
+<script>
+const h = document.documentElement, b = document.getElementById('lang'), q = new URLSearchParams(location.search).get('lang');
+const set = l => { h.lang = l; b.textContent = l === 'ko' ? 'English' : '한국어'; };
+set(q === 'ko' || q === 'en' ? q : navigator.language.startsWith('ko') ? 'ko' : 'en');
+b.onclick = () => set(h.lang === 'ko' ? 'en' : 'ko');
+const cast = document.querySelector('.cast');
+addEventListener('pointermove', e => cast.style.setProperty('--x', (e.clientX / innerWidth - .5) * -26));
+</script>
 </body>
 </html>
